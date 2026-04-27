@@ -554,4 +554,4 @@ client.on("messageCreate", async (message) => {
   }
 });
 
-client.login(process.env.MTMzOTY4ODc5MTI3MDc1NjQ1Mw.GAZV7n.ukpnhPDW3yNOX-g5HuhCrzfSXeyNwSoMTKy3FQ);
+client.login(process.env.DISCORD_BOT_TOKEN);
