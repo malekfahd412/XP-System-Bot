@@ -25,6 +25,9 @@ if (fs.existsSync(FONT_BOLD)) {
 const CARD_BG_PATH = path.resolve(process.cwd(), "assets/card-bg.png");
 let cardBgPromise: Promise<Image> | null = null;
 function getCardBg(): Promise<Image> {
+  if (!fs.existsSync(CARD_BG_PATH)) {
+    return Promise.reject(new Error(`Card background not found at ${CARD_BG_PATH}`));
+  }
   if (!cardBgPromise) cardBgPromise = loadImage(CARD_BG_PATH);
   return cardBgPromise;
 }
@@ -532,8 +535,13 @@ async function handleCard(message: Message): Promise<void> {
   const user = message.mentions.users.first() ?? message.author;
   initUser(user.id);
   const u = data[user.id];
-  const img = await generateCard(user, u);
-  await send(message, { files: [{ attachment: img, name: "profile.png" }] });
+  try {
+    const img = await generateCard(user, u);
+    await send(message, { files: [{ attachment: img, name: "profile.png" }] });
+  } catch (err) {
+    console.error("Failed to generate card:", err);
+    await message.reply("Could not generate profile card. The card background image may be missing.");
+  }
 }
 
 client.on("messageCreate", async (message) => {
@@ -554,4 +562,4 @@ client.on("messageCreate", async (message) => {
   }
 });
 
-client.login(process.env.MTMzOTY4ODc5MTI3MDc1NjQ1Mw.GAZV7n.ukpnhPDW3yNOX-g5HuhCrzfSXeyNwSoMTKy3FQ);
+client.login(process.env.DISCORD_BOT_TOKEN);
